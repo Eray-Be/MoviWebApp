@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<p><a href="{{ url_for('index') }}">← Back to Users</a></p>
+
+<h1>Movies for {{ user.name }}</h1>
+
+<h2>Add Movie</h2>
+<form action="{{ url_for('get_movies', user_id=user.id) }}" method="POST">
+    <input type="text" name="title" placeholder="Movie title" required>
+    <input type="text" name="director" placeholder="Director">
+    <input type="number" name="year" placeholder="Year">
+    <input type="text" name="poster_url" placeholder="Poster URL">
+    <button type="submit">Add Movie</button>
+</form>
+
+<hr>
+
+{% if movies %}
+    {% for movie in movies %}
+        <div style="margin-bottom: 30px;">
+            <h3>{{ movie.name }}</h3>
+
+            {% if movie.poster_url %}
+                <img src="{{ movie.poster_url }}" alt="{{ movie.name }}" style="max-width: 200px;">
+            {% endif %}
+
+            <p><strong>Year:</strong> {{ movie.year }}</p>
+            <p><strong>Director:</strong> {{ movie.director }}</p>
+
+            <form action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}" method="POST">
+                <input type="text" name="new_title" value="{{ movie.name }}" required>
+                <button type="submit">Update</button>
+            </form>
+
+            <form action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>No movies yet.</p>
+{% endif %}
+
+{% endblock %}
